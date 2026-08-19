@@ -6,7 +6,9 @@ func SaveUnlessCanceled(ctx context.Context, c *CancelCache, x *CancelExporter) 
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	c.Save()
+	if !c.Save(ctx) {
+		return ctx.Err()
+	}
 	x.Publish(ctx)
 	return ctx.Err()
 }
