@@ -17,12 +17,7 @@ func (t *MemoryTransport) Deliver(ctx context.Context, candidate string) error {
 	block := t.Block
 	t.mu.Unlock()
 	if !block {
-		select {
-		case <-ctx.Done():
-			return ctx.Err()
-		default:
-			return nil
-		}
+		return nil
 	}
 	<-ctx.Done()
 	return ctx.Err()
