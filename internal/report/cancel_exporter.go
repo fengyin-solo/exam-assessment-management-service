@@ -4,6 +4,13 @@ import "context"
 
 type CancelExporter struct{ published int }
 
-func NewCancelExporter() *CancelExporter          { return &CancelExporter{} }
-func (x *CancelExporter) Publish(context.Context) { x.published++ }
-func (x *CancelExporter) Published() int          { return x.published }
+func NewCancelExporter() *CancelExporter { return &CancelExporter{} }
+func (x *CancelExporter) Publish(ctx context.Context) {
+	select {
+	case <-ctx.Done():
+		return
+	default:
+		x.published++
+	}
+}
+func (x *CancelExporter) Published() int { return x.published }
