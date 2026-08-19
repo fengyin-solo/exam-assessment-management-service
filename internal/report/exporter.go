@@ -24,7 +24,8 @@ func (e *Exporter) run() {
 }
 
 func (e *Exporter) Queue(values []string) {
-	e.jobs <- values
+	snapshot := append([]string(nil), values...)
+	e.jobs <- snapshot
 }
 
 func (e *Exporter) Output() <-chan []string {
