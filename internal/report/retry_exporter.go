@@ -16,4 +16,4 @@ func (x *RetryExporter) Publish() error {
 	return nil
 }
 func (x *RetryExporter) Published() int { return x.published }
-func (x *RetryExporter) Ready() bool    { return false }
+func (x *RetryExporter) Ready() bool    { return x.published > 0 }
