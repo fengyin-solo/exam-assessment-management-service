@@ -8,7 +8,14 @@ type LifecycleExporter struct {
 func NewLifecycleExporter() *LifecycleExporter {
 	return &LifecycleExporter{stopped: make(chan struct{}), done: make(chan struct{})}
 }
-func (x *LifecycleExporter) Stop()                 { close(x.stopped); close(x.done) }
-func (x *LifecycleExporter) Finish()               {}
+func (x *LifecycleExporter) Stop()                 { close(x.stopped) }
+func (x *LifecycleExporter) Finish()               { close(x.done) }
 func (x *LifecycleExporter) Wait() <-chan struct{} { return x.done }
-func (x *LifecycleExporter) Complete() bool        { return false }
+func (x *LifecycleExporter) Complete() bool {
+	select {
+	case <-x.done:
+		return true
+	default:
+		return false
+	}
+}
