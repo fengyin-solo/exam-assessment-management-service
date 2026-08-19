@@ -1,3 +1,9 @@
 package report
 
-func FinalizeSubmission(c *FinalizeCache, x *FinalizeExporter) { c.Complete(); x.Notify() }
+func FinalizeSubmission(c *FinalizeCache, x *FinalizeExporter) {
+	if c.Done() {
+		return
+	}
+	c.Complete()
+	x.Notify()
+}
