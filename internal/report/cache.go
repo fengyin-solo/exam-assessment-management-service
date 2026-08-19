@@ -13,5 +13,5 @@ func (c *Cache) Put(key string, values []string) {
 }
 
 func (c *Cache) Get(key string) []string {
-	return c.items[key]
+	return append([]string(nil), c.items[key]...)
 }
