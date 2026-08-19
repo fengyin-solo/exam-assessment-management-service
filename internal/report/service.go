@@ -9,8 +9,13 @@ type Service struct {
 func NewService(cache *Cache, exporter *Exporter) *Service {
 	return &Service{cache: cache, exporter: exporter}
 }
+
 func (s *Service) Save(key string, answers []string) {
-	s.cache.Put(key, answers)
-	s.exporter.Queue(answers)
+	parsed := s.parser.Parse(answers)
+	s.cache.Put(key, parsed)
+	s.exporter.Queue(parsed)
 }
-func (s *Service) Cached(key string) []string { return s.cache.Get(key) }
+
+func (s *Service) Cached(key string) []string {
+	return s.cache.Get(key)
+}
