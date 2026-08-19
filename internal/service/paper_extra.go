@@ -1,6 +1,7 @@
 package service
 
 import (
+	"sort"
 	"time"
 
 	"exam/internal/model"
@@ -18,9 +19,11 @@ func (s *Service) ComposePaper(title, bankID, difficulty string, count, duration
 	if duration <= 0 {
 		return nil, model.NewValidationError("duration", "时长必须大于0")
 	}
+	questions := s.store.ListQuestions()
+	sort.SliceStable(questions, func(i, j int) bool { return questions[i].CreatedAt.Before(questions[j].CreatedAt) })
 	var picked []string
 	total := 0
-	for _, q := range s.store.ListQuestions() {
+	for _, q := range questions {
 		if q.BankID != bankID {
 			continue
 		}
